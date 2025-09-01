@@ -1,276 +1,191 @@
-import Link from 'next/link'
-import React from 'react'
+'use client';
+import Link from 'next/link';
+import React, { useState, useEffect } from 'react';
+import { FaBars, FaTimes, FaChevronDown, FaChevronUp } from 'react-icons/fa';
 
-export default function page() {
+export default function Page() {
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('account');
+
+  const toggleSidebar = () => {
+    setIsSidebarOpen(!isSidebarOpen);
+  };
+
+  const toggleSection = (section) => {
+    setActiveSection(activeSection === section ? null : section);
+  };
+
+  // Close sidebar when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (isSidebarOpen && !event.target.closest('.sidebar')) {
+        setIsSidebarOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isSidebarOpen]);
+
   return (
-    <div>
-      <section
-        className="container mx-auto w-full flex-grow max-w-[1200px] border-b py-5 lg:flex lg:flex-row lg:py-10"
-      >
-     
-        <section class="hidden w-[300px] flex-shrink-0 px-4 lg:block">
-          <div class="border-b py-5">
-            <div class="flex items-center">
-              <img
-                width="40px"
-                height="40px"
-                class="rounded-full object-cover"
-                src="https://tailwind-ecommerce-demo.vercel.app/avatar-photo.6fdd5b6a.png"
-                alt="Red woman portrait"
-              />
-              <div class="ml-5">
-                <p class="font-medium text-gray-500">Hello,</p>
-                <p class="font-bold">Sarah Johnson</p>
-              </div>
-            </div>
-          </div>
+    <div className="min-h-screen bg-gray-50">
+      {/* Mobile Header */}
+      <div className="lg:hidden bg-white shadow-sm sticky top-0 z-10">
+        <div className="container mx-auto px-4 py-3 flex justify-between items-center">
+          <button 
+            onClick={toggleSidebar}
+            className="p-2 rounded-md text-gray-700 hover:bg-gray-100"
+          >
+            {isSidebarOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
+          </button>
+          <h1 className="text-xl font-bold">My Account</h1>
+          <div className="w-8"></div> {/* For balance */}
+        </div>
+      </div>
 
-          <div class="flex border-b py-5">
-            <div class="w-full">
-              <div class="flex w-full">
-                <div class="flex flex-col gap-2">
-                  <Link
-                    href="/account-page"
-                    class="flex items-center gap-2 font-medium"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke-width="1.5"
-                      stroke="currentColor"
-                      class="h-5 w-5"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5zm6-10.125a1.875 1.875 0 11-3.75 0 1.875 1.875 0 013.75 0zm1.294 6.336a6.721 6.721 0 01-3.17.789 6.721 6.721 0 01-3.168-.789 3.376 3.376 0 016.338 0z"
-                      />
-                    </svg>
-                    Manage account</Link
-                  >
-                  <Link
-                    href="/profile-info"
-                    class="text-violet-900 duration-100"
-                  >Profile information</Link
-                  >
-                  <Link
-                    href="/manage-address"
-                    class="text-gray-500 duration-100 hover:text-yellow-400"
-                  >Manage Addresses</Link
-                  >
-                  <Link
-                    href="/change-pass"
-                    class="text-gray-500 duration-100 hover:text-yellow-400"
-                  >Change password</Link
-                  >
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="flex border-b py-5">
-            <div class="flex w-full">
-              <div class="flex flex-col gap-2">
-                <Link
-                  href="/my-order-his"
-                  class="flex items-center gap-2 font-medium active:text-violet-900"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    class="h-5 w-5"
-                  >
-                    <path
-                      d="M3.375 3C2.339 3 1.5 3.84 1.5 4.875v.75c0 1.036.84 1.875 1.875 1.875h17.25c1.035 0 1.875-.84 1.875-1.875v-.75C22.5 3.839 21.66 3 20.625 3H3.375z"
-                    />
-                    <path
-                      fill-rule="evenodd"
-                      d="M3.087 9l.54 9.176A3 3 0 006.62 21h10.757a3 3 0 002.995-2.824L20.913 9H3.087zm6.163 3.75A.75.75 0 0110 12h4a.75.75 0 010 1.5h-4a.75.75 0 01-.75-.75z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-
-                  My Order History</Link
-                >
-              </div>
-            </div>
-          </div>
-
-          <div class="flex border-b py-5">
-            <div class="flex w-full">
-              <div class="flex flex-col gap-2">
-                <Link
-                  href="/payment-method"
-                  class="flex items-center gap-2 font-medium active:text-violet-900"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke-width="1.5"
-                    stroke="currentColor"
-                    class="h-5 w-5"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"
-                    />
-                  </svg>
-
-                  Payment Methods</Link
-                >
-              </div>
-            </div>
-          </div>
-
-          <div class="flex border-b py-5">
-            <div class="flex w-full">
-              <div class="flex flex-col gap-2">
-                <Link
-                  href="/my-wish"
-                  class="flex items-center gap-2 font-medium active:text-violet-900"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke-width="1.5"
-                    stroke="currentColor"
-                    class="h-5 w-5"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"
-                    />
-                  </svg>
-
-                  My Wishlist</Link
-                >
-              </div>
-            </div>
-          </div>
-
-          <div class="flex py-5">
-            <div class="flex w-full">
-              <div class="flex flex-col gap-2">
-                <a
-                  href="#"
-                  class="flex items-center gap-2 font-medium active:text-violet-900"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke-width="1.5"
-                    stroke="currentColor"
-                    class="h-5 w-5"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9"
-                    />
-                  </svg>
-
-                  Log Out</a
-                >
-              </div>
-            </div>
-          </div>
-        </section>
-  
-
-
-
-
-        <div className="mb-5 flex items-center justify-between px-5 md:hidden">
-          <div className="flex gap-3">
-            <div className="py-5">
+      <div className="container mx-auto w-full flex-grow max-w-[1200px] lg:flex lg:flex-row lg:py-10">
+        {/* Sidebar */}
+        <div className={`fixed inset-y-0 left-0 transform ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0 transition-transform duration-300 ease-in-out lg:static lg:flex-shrink-0 w-72 bg-white shadow-lg lg:shadow-none z-20 sidebar`}>
+          <div className="h-full overflow-y-auto">
+            <div className="border-b p-4">
               <div className="flex items-center">
                 <img
                   width="40px"
                   height="40px"
                   className="rounded-full object-cover"
-                  src="./assets/images/avatar-photo.png"
-                  alt="Red woman portrait"
+                  src="https://tailwind-ecommerce-demo.vercel.app/avatar-photo.6fdd5b6a.png"
+                  alt="User avatar"
                 />
-                <div className="ml-5">
+                <div className="ml-4">
                   <p className="font-medium text-gray-500">Hello,</p>
                   <p className="font-bold">Sarah Johnson</p>
                 </div>
               </div>
             </div>
-          </div>
 
-          <div className="flex gap-3">
-            <button className="border bg-amber-400 py-2 px-2">
-              Profile settings
-            </button>
+            <nav className="p-2">
+              <div className="mb-2">
+                <button 
+                  onClick={() => toggleSection('account')}
+                  className="flex items-center justify-between w-full p-3 rounded-lg hover:bg-gray-100 text-left"
+                >
+                  <div className="flex items-center">
+                    <svg className="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                    </svg>
+                    <span>Manage Account</span>
+                  </div>
+                  {activeSection === 'account' ? <FaChevronUp className="w-4 h-4" /> : <FaChevronDown className="w-4 h-4" />}
+                </button>
+                {activeSection === 'account' && (
+                  <div className="pl-11 mt-1 space-y-2">
+                    <Link href="/profile-info" className="block px-3 py-2 text-sm text-gray-700 hover:text-yellow-400">Profile information</Link>
+                    <Link href="/manage-address" className="block px-3 py-2 text-sm text-gray-700 hover:text-yellow-400">Manage Addresses</Link>
+                    <Link href="/change-pass" className="block px-3 py-2 text-sm text-gray-700 hover:text-yellow-400">Change password</Link>
+                  </div>
+                )}
+              </div>
+
+              <Link href="/my-order-his" className="flex items-center p-3 rounded-lg hover:bg-gray-100">
+                <svg className="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                </svg>
+                <span>My Order History</span>
+              </Link>
+
+              <Link href="/payment-method" className="flex items-center p-3 rounded-lg hover:bg-gray-100">
+                <svg className="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                </svg>
+                <span>Payment Methods</span>
+              </Link>
+
+              <Link href="/my-wish" className="flex items-center p-3 rounded-lg hover:bg-gray-100">
+                <svg className="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+                <span>My Wishlist</span>
+              </Link>
+
+              <button className="flex items-center w-full p-3 rounded-lg hover:bg-gray-100 text-left">
+                <svg className="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                </svg>
+                <span>Log Out</span>
+              </button>
+            </nav>
           </div>
         </div>
 
-        <section
-          className="grid w-full max-w-[1200px] grid-cols-1 gap-3 px-5 pb-10 lg:grid-cols-3"
-        >
-          <div className="">
-            <div className="border py-5 shadow-md">
-              <div className="flex justify-between px-4 pb-5">
-                <p className="font-bold">Personal Profile</p>
-                <a
-                  className="text-sm text-violet-900"
-                  href="profile-information.html"
+        {/* Overlay for mobile when sidebar is open */}
+        {isSidebarOpen && (
+          <div 
+            className="fixed inset-0 bg-black bg-opacity-50 z-10 lg:hidden"
+            onClick={() => setIsSidebarOpen(false)}
+          ></div>
+        )}
+
+        {/* Main Content */}
+        <div className="w-full px-4 py-6 lg:pl-8">
+          <h1 className="text-2xl font-bold mb-6 hidden lg:block">Account Overview</h1>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="w-full">
+              <div className="border rounded-lg py-5 shadow-sm hover:shadow-md transition-shadow duration-200 h-full">
+                <div className="flex justify-between px-4 pb-5">
+                  <p className="font-bold">Personal Profile</p>
+                  <a
+                    className="text-sm text-violet-900"
+                    href="profile-information.html"
+                  >Edit</a>
+                </div>
+
+                <div className="px-4 space-y-2">
+                  <p className="font-medium">Sarah Johnson</p>
+                  <p className="text-gray-600 text-sm">sarah@yandex.com</p>
+                  <p className="text-gray-600 text-sm">20371</p>
+                  <p className="text-gray-600 text-sm">1223 3432 3344 0082</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="w-full">
+              <div className="border rounded-lg py-5 shadow-sm hover:shadow-md transition-shadow duration-200 h-full">
+                <div className="flex justify-between px-4 pb-5">
+                  <p className="font-bold">Shipping Address</p>
+                  <a className="text-sm text-violet-900" href="manage-address.html"
                   >Edit</a
                 >
-              </div>
+                </div>
 
-              <div className="px-4">
-                <p>Sarah Johnson</p>
-                <p>sarah@yandex.com</p>
-                <p>20371</p>
-                <p className="">1223 3432 3344 0082</p>
+                <div className="px-4 space-y-2">
+                  <p className="font-medium">Sarah Johnson</p>
+                  <p className="text-gray-600 text-sm">Belgrade, Serbia</p>
+                  <p className="text-gray-600 text-sm">20371</p>
+                  <p className="text-gray-600 text-sm">1223 3432 3344 0082</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="w-full">
+              <div className="border rounded-lg py-5 shadow-sm hover:shadow-md transition-shadow duration-200 h-full">
+                <div className="flex justify-between px-4 pb-5">
+                  <p className="font-bold">Billing Address</p>
+                  <a className="text-sm text-violet-900" href="#">Edit</a>
+                </div>
+
+                <div className="px-4 space-y-2">
+                  <p className="font-medium">Sarah Johnson</p>
+                  <p className="text-gray-600 text-sm">Belgrade, Serbia</p>
+                  <p className="text-gray-600 text-sm">20371</p>
+                  <p className="text-gray-600 text-sm">1223 3432 3344 0082</p>
+                </div>
               </div>
             </div>
           </div>
-
-          <div className="">
-            <div className="border py-5 shadow-md">
-              <div className="flex justify-between px-4 pb-5">
-                <p className="font-bold">Shipping Address</p>
-                <a className="text-sm text-violet-900" href="manage-address.html"
-                  >Edit</a
-                >
-              </div>
-
-              <div className="px-4">
-                <p>Sarah Johnson</p>
-                <p>Belgrade, Serbia</p>
-                <p>20371</p>
-                <p>1223 3432 3344 0082</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="">
-            <div className="border py-5 shadow-md">
-              <div className="flex justify-between px-4 pb-5">
-                <p className="font-bold">Billing Address</p>
-                <a className="text-sm text-violet-900" href="#">Edit</a>
-              </div>
-
-              <div className="px-4">
-                <p>Sarah Johnson</p>
-                <p>Belgrade, Serbia</p>
-                <p>20371</p>
-                <p>1223 3432 3344 0082</p>
-              </div>
-            </div>
-          </div>
-        </section>
-      </section>
+        </div>
+      </div>
     </div>
   )
 }
